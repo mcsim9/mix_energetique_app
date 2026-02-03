@@ -41,7 +41,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## 📊 Page 1 : Historique (2015-2024)
+##  Page 1 : Historique (2015-2024)
 
 Analyse du mix énergétique français basée sur les données éCO₂mix.
 
