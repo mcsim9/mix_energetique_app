@@ -1,7 +1,9 @@
 """
-⚡ Mix Énergétique - Chargement des Données
-==========================================
+⚡ Mix Énergétique - Chargement des Données (CORRIGÉ)
+=====================================================
 Fonctions pour charger les différentes sources de données.
+
+CORRECTION: Recherche des fichiers Excel nucléaire dans data/historique/
 """
 
 import streamlit as st
@@ -34,7 +36,8 @@ def charger_donnees_historiques():
         chemins = [
             FICHIER_ECO2MIX,
             'eco2mix-national-cons-def.csv',
-            f'{CHEMIN_HISTORIQUE}eco2mix-national-cons-def.csv'
+            f'{CHEMIN_HISTORIQUE}eco2mix-national-cons-def.csv',
+            'data/historique/eco2mix-national-cons-def.csv'
         ]
         
         df = None
@@ -103,7 +106,7 @@ def charger_donnees_historiques():
 
 
 # =============================================================================
-# DONNÉES NUCLÉAIRE DÉTAILLÉES (EXCEL)
+# DONNÉES NUCLÉAIRE DÉTAILLÉES (EXCEL) - CORRIGÉ
 # =============================================================================
 
 @st.cache_data
@@ -112,20 +115,59 @@ def charger_donnees_nucleaire_excel():
     Charge les données de production nucléaire par groupe depuis les fichiers Excel.
     
     Fichiers attendus:
-        - *ProductionGroupe*.xls(x)
-        - *Centrales*reference*.xls(x)
+        - *ProductionGroupe*.xls(x) dans data/historique/
+        - *Centrales*reference*.xls(x) dans data/historique/
     
     Returns:
         tuple: (fc_annuel, df_detail, ref_nuke) ou (None, None, None)
     """
     try:
-        # Chercher les fichiers
-        fichiers_prod = glob.glob('*ProductionGroupe*.xls') + glob.glob('*ProductionGroupe*.xlsx')
+        # =====================================================================
+        # CORRECTION: Chercher les fichiers dans PLUSIEURS DOSSIERS
+        # =====================================================================
+        dossiers = [
+            '.',                      # Racine
+            'data/historique',        # Structure standard
+            'data/historique/',
+            CHEMIN_HISTORIQUE,        # Depuis config.py
+            'historique',             # Alternative
+        ]
+        
+        fichiers_prod = []
         fichier_ref = None
-        for f in glob.glob('*reference*.xls') + glob.glob('*reference*.xlsx'):
-            if 'Centrale' in f or 'production' in f.lower():
-                fichier_ref = f
-                break
+        
+        for dossier in dossiers:
+            if not os.path.exists(dossier):
+                continue
+            
+            # Fichiers de production par groupe
+            patterns_prod = [
+                f'{dossier}/*ProductionGroupe*.xls',
+                f'{dossier}/*ProductionGroupe*.xlsx',
+                f'{dossier}/ProductionGroupe*.xls',
+                f'{dossier}/ProductionGroupe*.xlsx',
+            ]
+            for pattern in patterns_prod:
+                fichiers_prod.extend(glob.glob(pattern))
+            
+            # Fichier de référence (puissances installées)
+            if fichier_ref is None:
+                patterns_ref = [
+                    f'{dossier}/*reference*.xls',
+                    f'{dossier}/*reference*.xlsx',
+                    f'{dossier}/Centrales*.xls',
+                    f'{dossier}/Centrales*.xlsx',
+                ]
+                for pattern in patterns_ref:
+                    for f in glob.glob(pattern):
+                        if 'Centrale' in f or 'production' in f.lower() or 'reference' in f.lower():
+                            fichier_ref = f
+                            break
+                    if fichier_ref:
+                        break
+        
+        # Supprimer les doublons
+        fichiers_prod = list(set(fichiers_prod))
         
         if not fichiers_prod or not fichier_ref:
             return None, None, None
@@ -238,6 +280,8 @@ def detecter_scenarios():
     patterns = [
         f'{CHEMIN_SCENARIOS}rte2050-production_denergie_*.xlsx',
         f'{CHEMIN_SCENARIOS}rte2050-production_*.xlsx',
+        'data/scenarios/rte2050-production_denergie_*.xlsx',
+        'data/scenarios/rte2050-production_*.xlsx',
         'rte2050-production_denergie_*.xlsx',
         'rte2050-production_*.xlsx'
     ]
@@ -343,7 +387,8 @@ def charger_consommation_sectorielle():
         chemins = [
             FICHIER_SECTORIEL,
             'rte2050-sectoriel.xlsx',
-            f'{CHEMIN_SCENARIOS}rte2050-sectoriel.xlsx'
+            f'{CHEMIN_SCENARIOS}rte2050-sectoriel.xlsx',
+            'data/scenarios/rte2050-sectoriel.xlsx'
         ]
         
         df = None
