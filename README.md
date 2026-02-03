@@ -1,8 +1,8 @@
-# ⚡ Mix Énergétique Français - Application Streamlit
+#  Mix Énergétique Français - Application Streamlit
 
 Application d'analyse du mix énergétique français avec projections RTE 2050 et simulateur d'électrolyse.
 
-## 📁 Structure du Projet
+##  Structure du Projet
 
 ```
 mix_energetique/
@@ -28,7 +28,7 @@ mix_energetique/
     └── semaines_types/     # Fichiers semaines types N03
 ```
 
-## 🚀 Installation
+##  Installation
 
 ```bash
 # Cloner ou télécharger le projet
@@ -63,7 +63,7 @@ data/historique/eco2mix-national-cons-def.csv
 *Centrales*reference*.xls(x)
 ```
 
-## 🔮 Page 2 : Scénarios RTE 2050
+##  Page 2 : Scénarios RTE 2050
 
 Projections énergétiques et simulateur d'électrolyse.
 
@@ -84,7 +84,7 @@ data/scenarios/rte2050-capacite_de_production_N03.xlsx
 data/scenarios/rte2050-sectoriel.xlsx
 ```
 
-## 📅 Page 3 : Semaines Types N03
+##  Page 3 : Semaines Types N03
 
 **Dimensionnement des électrolyseurs** basé sur l'analyse des semaines types.
 
@@ -108,7 +108,7 @@ data/semaines_types/rte2050-semaine-type_N03_ete.xlsx
 data/semaines_types/rte2050-semaine-type_N03_ete_peu_de_vent.xlsx
 ```
 
-## 📐 Formules Clés
+##  Formules Clés
 
 ### Facteur de Charge
 ```
@@ -125,7 +125,7 @@ FC (%) = Production (TWh) / (Capacité (GW) × 8760h / 1000) × 100
 P_élec,cible = Moyenne(Δmax_hiver_peu_vent, Δmax_été, Δmax_été_peu_vent)
 ```
 
-## 🔧 Configuration
+##  Configuration
 
 Toutes les constantes sont dans `config.py` :
 - Couleurs par filière
@@ -133,7 +133,7 @@ Toutes les constantes sont dans `config.py` :
 - Capacités de référence
 - Chemins des fichiers
 
-## 📈 Résultats Attendus
+##  Résultats Attendus
 
 ### Dimensionnement Électrolyseurs (Page 3)
 
@@ -146,12 +146,12 @@ Toutes les constantes sont dans `config.py` :
 
 **Capacité cible** : Moyenne des 3 semaines incluses ≈ **20 GW**
 
-## 📚 Sources
+##  Sources
 
 - [RTE éCO₂mix](https://www.rte-france.com/eco2mix)
 - [RTE Futurs Énergétiques 2050](https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques)
 
-## 📝 Changelog
+##  Changelog
 
 ### v3.0 (Janvier 2025)
 - Restructuration complète en modules
